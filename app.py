@@ -48,6 +48,17 @@ def index():
         "index.html", message=message, status_class=status_class
     )
 
+@app.route("/health", methods=["GET"])
+def health():
+    """Memeriksa status layanan aplikasi."""
+    return {"status": "ok"}, 200
+
+
+@app.route("/info", methods=["GET"])
+def info():
+    """Menampilkan informasi ringkas aplikasi."""
+    return "Aplikasi Flask DevSecOps berjalan aman.", 200
+
 if __name__ == "__main__":
     init_db()
     app.run(host="0.0.0.0", port=5000)  # nosemgrep
